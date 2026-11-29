@@ -2,8 +2,8 @@ import { Footer } from '@/components/layout/Footer';
 import { earlierCareersData } from '@/data/earlierCareers';
 
 export const metadata = {
-  title: 'Experience — Brian Hall',
-  description: 'Fifteen years of UX research, design systems, and full-stack engineering across logistics, finance, and enterprise software.',
+  title: 'Experience | Brian Hall',
+  description: 'My experience bringing people, design and technology together across logistics, finance and enterprise software.',
 };
 
 const roles = [
@@ -11,40 +11,40 @@ const roles = [
     company: 'AHEAD',
     period: '2026 – now',
     role: 'Senior Software Engineer',
-    description: 'Building enterprise IT lifecycle management tools for one of the largest IT solutions providers in the country. Full-stack ownership from schema design through client-facing UI — end-to-end, with no handoff chain between research, design, and implementation.',
+    description: 'At AHEAD, I work on Hatch, an enterprise IT lifecycle management platform. My work spans design and development, from understanding what customers need to working through the data, architecture and interface that support those needs.',
     contributions: [
-      'Owned full feature delivery end-to-end — data model design, API layer, LiveView and React UI, test coverage, and production release — with direct accountability at every stage',
-      'Navigated structured code review cycles with architectural feedback on schema design, security model, and query structure; each round reshaped the implementation rather than just the surface',
-      'Designed and shipped a client-facing capability matrix used by every enterprise customer on the platform, built from a shared read model so the display layer owns no queries',
-      'Applied contextual inquiry and task analysis to backend data model decisions before writing code, reducing structural rework during review',
-      'Contributed to shared component patterns, engineering standards, and cross-team documentation',
+      'Took responsibility for features from the data model and API through the LiveView or React interface, testing and release.',
+      'Worked through code reviews with other engineers, using their feedback to improve database design, security and how we retrieve data.',
+      'Designed and implemented a capability matrix used by enterprise customers. A shared read model keeps data retrieval separate from the interface.',
+      'Used contextual inquiry and task analysis to understand the problem before designing the data model, helping reduce rework.',
+      'Contributed to reusable components, engineering standards and documentation that other teams can build on.',
     ],
-    tags: ['React', 'TypeScript', 'Elixir', 'Phoenix LiveView', 'PostgreSQL', 'End-to-End Ownership'],
+    tags: ['React', 'TypeScript', 'Elixir', 'Phoenix LiveView', 'PostgreSQL', 'Feature Delivery'],
   },
   {
     company: 'NFI Industries',
     period: '2017 – 2025',
     role: 'UI Engineering Lead & Design Systems',
-    description: 'Led frontend engineering, UX, and design systems for a national logistics platform serving 120+ daily users across operations centers nationwide. Eight years of end-to-end ownership across two major platform generations — from initial user research through component architecture, frontend code, and production release.',
+    description: 'At NFI, I spent eight years working on two generations of a transportation management platform used by more than 120 people daily. I learned a great deal about logistics by spending time with the people doing the work. That understanding helped guide our research, design system and frontend development.',
     contributions: [
-      'Led end-to-end feature development for the Transportation Management System — owned the full cycle from brief and user research through UI architecture and production frontend implementation, cutting operational workload by 50% for coordinators',
-      'Architected a component library in LiveView and Tailwind from scratch; became the shared frontend foundation for all TMS modules and the cross-team standard for new feature development',
-      'Mentored engineers on component architecture, design system standards, and accessibility practices — built shared critique and code review processes that improved implementation consistency across a distributed team',
-      'Facilitated 20+ event storming workshops with engineering, product, and operations stakeholders, aligning on complex workflow requirements before a line of code was written',
-      'Championed WCAG accessibility standards across all production interfaces; introduced inclusive design practices into the development pipeline and engineering review process',
+      'Led feature development for the transportation management system, from research and design through frontend implementation. Our work helped reduce operational workload for coordinators by 50%.',
+      'Built a component library in LiveView and Tailwind that became the shared foundation for TMS modules and new features.',
+      'Worked with and mentored engineers on component design, accessibility and shared standards. Design critiques and code reviews helped us build more consistently across teams.',
+      'Facilitated more than 20 event storming workshops, bringing engineering, product and operations together to understand workflows before deciding how to build them.',
+      'Made WCAG accessibility standards part of our design and development practices, including engineering reviews.',
     ],
     tags: ['React', 'TypeScript', 'Design Systems', 'Component Architecture', 'Elixir', 'Phoenix LiveView', 'Tailwind CSS', 'Accessibility', 'Team Leadership'],
   },
   {
     company: 'Calamos Investments',
     period: '2015 – 2017',
-    role: 'Web Developer — Financial Services',
-    description: 'Sole web developer for a global investment management firm operating in a regulated financial environment. Built client-facing investment data tools and enterprise content infrastructure under strict compliance and brand governance requirements.',
+    role: 'Web Developer, Financial Services',
+    description: 'As the sole web developer at Calamos, I worked on investment tools and the corporate website. It was a different kind of challenge: making complex financial information easier to understand while respecting the compliance requirements of the industry.',
     contributions: [
-      'Engineered an interactive financial dashboard surfacing complex investment portfolio data for high-net-worth clients and institutional investors — translating dense financial data into a navigable, accessible UI',
-      'Rebuilt the corporate website for a registered investment advisor, improving user engagement 35% and reducing bounce rate 28% while meeting compliance and legal review cycles',
-      'Developed custom Sitecore CMS templates in a regulated content environment, reducing content operations time by 60% across editorial and marketing teams',
-      'Executed campaign microsites and conversion-focused landing pages under compliance review, contributing measurably to lead generation goals',
+      'Built an interactive dashboard to help individual and institutional investors navigate complex portfolio information.',
+      'Rebuilt the corporate website while working through compliance and legal reviews. User engagement improved by 35% and bounce rate fell by 28%.',
+      'Created Sitecore templates that helped editorial and marketing teams manage content more efficiently, reducing content operations time by 60%.',
+      'Built campaign microsites and landing pages, working within compliance requirements to support lead generation.',
     ],
     tags: ['Financial Services UI', 'JavaScript', 'Data Visualization', 'Sitecore CMS', 'Regulated Environment', 'Bootstrap'],
   },
@@ -52,12 +52,12 @@ const roles = [
     company: 'GKIC · PMall',
     period: '2010 – 2014',
     role: 'Web Designer & UX',
-    description: 'Two e-commerce and marketing organizations in sequence. At PMall (a top-500 e-commerce retailer) redesigned the product customization interface. At GKIC built and maintained the web presence through a period of rapid digital expansion.',
+    description: 'My time at PMall and GKIC helped me understand the relationship between design, customer behavior and business needs. At PMall I worked on product customization. At GKIC I helped build and maintain websites as the business expanded its digital presence.',
     contributions: [
-      'Redesigned PMall product customization interface — 22% increase in completed orders driven by user research findings',
-      'Conducted user interviews and usability tests that directly shaped UX improvements across the product',
-      'Created three new GKIC websites and redesigned four heavily utilized existing properties',
-      'Designed high-converting landing pages contributing to 25% increase in lead generation',
+      'Used research findings to redesign the PMall product customization experience, increasing completed orders by 22%.',
+      'Talked with users and conducted usability tests to understand where the experience could be improved.',
+      'Created three new GKIC websites and redesigned four existing sites that customers used regularly.',
+      'Designed landing pages that contributed to a 25% increase in lead generation.',
     ],
     tags: ['UI Design', 'User Research', 'E-commerce', 'JavaScript', 'HTML/CSS', 'Usability Testing'],
   },
@@ -87,10 +87,10 @@ export default function ExperiencePage() {
         <div className="pt-12 pb-10 border-b border-black/[0.08]">
           <p className="font-mono text-[11px] tracking-[0.1em] text-brass uppercase mb-3">Experience</p>
           <h1 className="text-[40px] font-extrabold leading-[1.08] tracking-[-0.02em] text-ink mb-4">
-            Twenty years. Full-stack, end-to-end.
+            Different chapters. One curiosity.
           </h1>
           <p className="text-[17px] leading-[1.6] text-ink/60 max-w-[560px]">
-            React and TypeScript in production, component systems at enterprise scale, and a research background that shapes architecture decisions before the first line of code — with no handoff chain in between.
+            My career has taken me through different industries and disciplines, but what I enjoy has remained the same: understanding how things work and finding ways to make them better. Each role has taught me something about people, technology and how we work together.
           </p>
         </div>
 
