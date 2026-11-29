@@ -18,7 +18,7 @@ const chapters: Chapter[] = [
     years: '2026 – now',
     title: 'Senior Software Engineer',
     company: 'AHEAD',
-    body: 'Building enterprise IT lifecycle management tools in Elixir and Phoenix LiveView. Full-stack ownership from architecture through production — the same research-first approach applied to backend system design.',
+    body: 'Building Hatch, an enterprise IT lifecycle management platform. I work across design and implementation, connecting the needs of users with the technical decisions that make the system possible.',
     tags: ['Elixir', 'Phoenix LiveView', 'PostgreSQL', 'TypeScript', 'React'],
   },
   {
@@ -26,7 +26,7 @@ const chapters: Chapter[] = [
     years: '2017 – 25',
     title: 'UX Lead & Design Systems',
     company: 'NFI Industries',
-    body: 'Led user research, information architecture, and component system design for a national logistics platform. Delivered a TMS redesign that cut end-user operational workload by 50% across coordinators nationwide.',
+    body: 'Led UX research and design system development for a national transportation platform. I worked with product, engineering and operational teams to understand complex workflows, reducing end-user operational workload by 50% across coordinators nationwide.',
     tags: ['UX research', 'Design systems', 'Figma', 'React', 'Elixir'],
   },
   {
@@ -34,7 +34,7 @@ const chapters: Chapter[] = [
     years: '2015 – 17',
     title: 'Frontend Engineer',
     company: 'Calamos Investments',
-    body: 'Built interactive financial data visualizations and a corporate website serving institutional investors. Heavy focus on performance, data-dense UI, and accessibility for complex financial products.',
+    body: 'Developed digital experiences for complex financial information, with attention to performance, accessibility and clarity.',
     tags: ['JavaScript', 'D3.js', 'CSS', 'CMS integration'],
   },
   {
@@ -42,7 +42,7 @@ const chapters: Chapter[] = [
     years: '2010 – 14',
     title: 'Web Designer',
     company: 'PMall · GKIC',
-    body: 'Designed and developed membership and e-commerce experiences for direct-marketing clients. First exposure to conversion optimization, A/B testing, and designing under hard revenue constraints.',
+    body: 'Designed and developed membership and commerce experiences, learning how customer behavior, business needs and creative decisions influence one another.',
     tags: ['HTML/CSS', 'jQuery', 'Email campaigns', 'Photoshop'],
   },
 ];
@@ -60,7 +60,7 @@ export function ExperienceChapters() {
             Experience
           </p>
           <h2 className="text-[40px] font-extrabold leading-[1.1] tracking-[-0.01em] text-ink mb-10">
-            Fifteen years, four chapters.
+            Different chapters. One curiosity.
           </h2>
         </Reveal>
 
