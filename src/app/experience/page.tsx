@@ -71,8 +71,8 @@ const education = [
     notes: 'Thesis on information architecture patterns in enterprise logistics software.',
   },
   {
-    degree: 'B.S. Communication & Media Studies',
-    school: 'Governors State University',
+    degree: 'B.A., emphasis in Design',
+    school: 'Chicago State University',
     year: '2005',
     notes: null,
   },
