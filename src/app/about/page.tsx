@@ -82,7 +82,7 @@ export default function AboutPage() {
         <div className="pt-12 pb-10 border-b border-black/[0.08]">
           <p className="font-mono text-[11px] tracking-[0.1em] text-brass uppercase mb-3">About</p>
           <h1 className="text-[40px] font-extrabold leading-[1.08] tracking-[-0.02em] text-ink mb-4">
-            Chicago-based.<br />Curious by nature.
+            Curiosity drives me.<br />Creating drives my work.
           </h1>
           <p className="text-[17px] leading-[1.6] text-ink/60 max-w-[560px]">
             Bringing human-computer interaction, design, software engineering and applied AI together.
