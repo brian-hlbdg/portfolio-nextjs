@@ -15,26 +15,26 @@ interface Chapter {
 const chapters: Chapter[] = [
   {
     id: 'ahead',
-    years: '2026 – now',
-    title: 'Senior Software Engineer',
+    years: '2026',
+    title: 'Senior Software Developer & UX Designer',
     company: 'AHEAD',
-    body: 'Building Hatch, an enterprise IT lifecycle management platform. I work across design and implementation, connecting the needs of users with the technical decisions that make the system possible.',
+    body: 'My work at AHEAD brought design and software development together across proprietary, internally developed enterprise applications. I translated operational needs into interfaces, application logic and connected workflows, using applied AI to explore technical approaches and develop software.',
     tags: ['Elixir', 'Phoenix LiveView', 'PostgreSQL', 'TypeScript', 'React'],
   },
   {
     id: 'nfi',
     years: '2017 – 25',
-    title: 'UX Lead & Design Systems',
+    title: 'UX Designer',
     company: 'NFI Industries',
-    body: 'Led UX research and design system development for a national transportation platform. I worked with product, engineering and operational teams to understand complex workflows, reducing end-user operational workload by 50% across coordinators nationwide.',
+    body: 'At NFI, I worked at the intersection of logistics, HCI and frontend engineering. I conducted contextual research, communicated usability findings to executive leadership and facilitated conversations between operations and developers. My work extended into component architecture, design systems, accessibility and frontend modernization.',
     tags: ['UX research', 'Design systems', 'Figma', 'React', 'Elixir'],
   },
   {
     id: 'calamos',
     years: '2015 – 17',
-    title: 'Frontend Engineer',
+    title: 'Web Developer',
     company: 'Calamos Investments',
-    body: 'Developed digital experiences for complex financial information, with attention to performance, accessibility and clarity.',
+    body: 'Working in financial services taught me to balance design, technical requirements and business needs. I contributed to website modernization, frontend development and the migration to Bootstrap, supporting consistent and responsive experiences.',
     tags: ['JavaScript', 'D3.js', 'CSS', 'CMS integration'],
   },
   {
