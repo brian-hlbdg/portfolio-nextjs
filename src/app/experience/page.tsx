@@ -17,7 +17,11 @@ const roles = [
       "Used contextual inquiry and task analysis to understand operational needs before designing solutions.",
       "Collaborated with engineers through architectural and code reviews to improve database design, security and query structure.",
       "Developed, tested and delivered features across application layers, contributing to reusable components and documentation.",
-      "Applied AI-assisted engineering to explore implementation approaches, troubleshoot software, review code and support delivery."
+      "Applied AI-assisted engineering to explore implementation approaches, troubleshoot software, review code and support delivery.",
+      "Took responsibility for features from the data model and API through the LiveView or React interface, testing and release.",
+      "Worked through code reviews with other engineers, using their feedback to improve database design, security and how we retrieve data.",
+      "Used contextual inquiry and task analysis to understand the problem before designing the data model, helping reduce rework.",
+      "Contributed to reusable components, engineering standards and documentation that other teams can build on."
     ],
     "tags": [
       "React",
@@ -38,7 +42,13 @@ const roles = [
       "Translated complex operational workflows into interface designs and frontend implementations.",
       "Facilitated event storming and cross-functional collaboration among engineering, product and operations.",
       "Contributed to component architecture, Storybook, design systems, accessibility and frontend modernization, supporting shared development standards.",
-      "Used AI-assisted exploration and development to support design and frontend work."
+      "Used AI-assisted exploration and development to support design and frontend work.",
+      "Led feature development for the transportation management system, from research and design through frontend implementation. Our work helped reduce operational workload for coordinators by 50%.",
+      "Built a component library in LiveView and Tailwind that became the shared foundation for TMS modules and new features.",
+      "Worked with and mentored engineers on component design, accessibility and shared standards. Design critiques and code reviews helped us build more consistently across teams.",
+      "Facilitated more than 20 event storming workshops, bringing engineering, product and operations together to understand workflows before deciding how to build them.",
+      "Made WCAG accessibility standards part of our design and development practices, including engineering reviews.",
+      "Worked on two generations of a transportation management platform used by more than 120 people daily."
     ],
     "tags": [
       "React",
@@ -61,7 +71,11 @@ const roles = [
       "Developed and maintained public-facing website pages and sections.",
       "Contributed to the migration to Bootstrap, supporting responsive and consistent frontend patterns.",
       "Delivered targeted redesigns and Sitecore content integration.",
-      "Supported marketing and editorial needs within compliance requirements."
+      "Supported marketing and editorial needs within compliance requirements.",
+      "Built an interactive dashboard to help individual and institutional investors navigate complex portfolio information.",
+      "Rebuilt the corporate website while working through compliance and legal reviews. User engagement improved by 35% and bounce rate fell by 28%.",
+      "Created Sitecore templates that helped editorial and marketing teams manage content more efficiently, reducing content operations time by 60%.",
+      "Built campaign microsites and landing pages, working within compliance requirements to support lead generation."
     ],
     "tags": [
       "JavaScript",
@@ -90,7 +104,7 @@ const education = [
     degree: 'M.S. Human-Computer Interaction',
     school: 'DePaul University',
     year: '2018',
-    notes: null,
+    notes: 'Thesis on information architecture patterns in enterprise logistics software.',
   },
   {
     degree: 'B.A., emphasis in Design',
