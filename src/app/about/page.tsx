@@ -99,7 +99,7 @@ export default function AboutPage() {
               My professional journey has taken me through information technology, design, human-computer interaction and software engineering. Each chapter has given me a different perspective on how people interact with technology and how businesses use it to solve problems.
             </p>
             <p className="text-[16px] leading-[1.8] text-ink/70">
-              What interests me most is the space where these disciplines come together. At AHEAD, I worked across proprietary, internally developed enterprise applications, combining research, design and software development. At NFI, I communicated usability findings to executive leadership and collaborated with operations and engineering teams.
+              What interests me most is the space where these disciplines come together. At AHEAD, I worked across proprietary, internally developed enterprise applications, combining research, design and software development. At NFI, I communicated usability findings to executive leadership and collaborated with operations and engineering teams. At NFI, our work helped reduce end-user workload by more than 50%.
             </p>
             <p className="text-[16px] leading-[1.8] text-ink/70">
               AI has changed how I approach research, design and software development. I use ChatGPT, Codex, Claude Code and Cursor alongside prompt engineering, context engineering and agentic workflows. What interests me is what becomes possible when curiosity, experience and technology work together.
