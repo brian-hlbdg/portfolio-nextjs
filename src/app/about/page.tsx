@@ -2,34 +2,34 @@ import { Footer } from '@/components/layout/Footer';
 
 export const metadata = {
   title: 'About — Brian Hall',
-  description: 'Chicago-based engineer and designer. Fifteen years closing the gap between understanding a problem and shipping the answer.',
+  description: 'Chicago-based design and technology professional. Bringing human-computer interaction, design, software engineering and applied AI together.',
 };
 
 const workingStyle = [
   {
-    label: 'Research first',
-    note: "I don't start with a solution. I start with what people are actually trying to do — contextual inquiry, task analysis, stakeholder sessions before a line of code.",
+    "label": "Understand before solving",
+    "note": "I want to understand what people are trying to accomplish before deciding what the solution should be."
   },
   {
-    label: 'Own the full cycle',
-    note: 'From the first conversation about requirements through production deployment. No handoffs means no translation loss.',
+    "label": "Connect perspectives",
+    "note": "Research, design, engineering and business decisions benefit from shared understanding."
   },
   {
-    label: 'AI-augmented daily',
-    note: 'Claude Code, Cursor, Copilot — not as novelty but as a genuine shift in how I allocate thinking. More architecture, less rote implementation.',
+    "label": "Create with purpose",
+    "note": "Technology should help us solve meaningful problems, not create unnecessary complexity."
   },
   {
-    label: 'Write for the next person',
-    note: "Code, docs, design decisions. If it isn't captured, it only exists in someone's head — and that person might leave.",
+    "label": "Apply intelligence",
+    "note": "AI expands what I can explore, understand and create. It does not replace my responsibility for the work."
   },
   {
-    label: 'Critique as practice',
-    note: "The best teams I've worked on had honest design reviews. I bring that discipline to engineering work too.",
+    "label": "Make the problem visible",
+    "note": "People make better decisions when they understand the problem, the constraints and the available options."
   },
   {
-    label: 'Direct communication',
-    note: "Midwest-practical. I'll tell you what I think and I want you to do the same. The best outcomes come from that.",
-  },
+    "label": "Clarity without stagnation",
+    "note": "Conversation should move us toward understanding and action, not become an obstacle to progress."
+  }
 ];
 
 const passions = [
@@ -52,25 +52,25 @@ const passions = [
 
 const lookingFor = [
   {
-    title: 'Forward-Deployed or Staff Engineer Roles',
-    description: 'Positions where owning the full cycle matters. I want to be in the room where the problem gets defined and still be the person writing the code that solves it.',
+    "title": "Design and technology leadership",
+    "description": "I want to contribute to product direction, influence how problems are understood and help teams turn ideas into meaningful experiences."
   },
   {
-    title: 'Complex Domains Worth Understanding',
-    description: 'The most interesting engineering problems I\'ve worked on came from industries with real operational complexity — logistics, enterprise IT, finance.',
+    "title": "Complex domains worth understanding",
+    "description": "I enjoy working through operational complexity in logistics, enterprise IT and finance."
   },
   {
-    title: 'Teams That Take AI Seriously',
-    description: "Not teams chasing the trend, but teams genuinely rethinking how they work. I've been deep in AI-assisted development for over a year and I'm looking for environments where that mindset is shared, not sold.",
+    "title": "Responsible applied AI",
+    "description": "I value teams that use emerging technology thoughtfully and take responsibility for the results."
   },
   {
-    title: 'Engineering and Design at the Same Table',
-    description: "Companies where the people who understand users and the people who write the systems are in the same conversation. The best products I've shipped came from that proximity.",
+    "title": "Engineering and design at the same table",
+    "description": "I want to be part of the conversations that shape what we create, why we create it and how we make it possible."
   },
   {
-    title: 'Remote or Chicago-Based',
-    description: "I've worked distributed for years and I'm good at it. Clear communication, solid documentation, real outcomes. Also in Chicago and open to hybrid if the work is right.",
-  },
+    "title": "Remote or Chicago-based",
+    "description": "I value clear communication, collaboration and meaningful outcomes, whether remote or hybrid in Chicago."
+  }
 ];
 
 export default function AboutPage() {
@@ -82,10 +82,10 @@ export default function AboutPage() {
         <div className="pt-12 pb-10 border-b border-black/[0.08]">
           <p className="font-mono text-[11px] tracking-[0.1em] text-brass uppercase mb-3">About</p>
           <h1 className="text-[40px] font-extrabold leading-[1.08] tracking-[-0.02em] text-ink mb-4">
-            Chicago-based.<br />Full-stack curious.
+            Chicago-based.<br />Curious by nature.
           </h1>
           <p className="text-[17px] leading-[1.6] text-ink/60 max-w-[560px]">
-            Fifteen years closing the gap between understanding a problem and shipping the answer.
+            Bringing human-computer interaction, design, software engineering and applied AI together.
           </p>
         </div>
 
@@ -96,13 +96,13 @@ export default function AboutPage() {
               Born and raised in Chicago — Rate Field (Comiskey, forever), Soldier Field, the whole thing. That city shapes how I think: direct, practical, not interested in work that doesn't connect to something real.
             </p>
             <p className="text-[16px] leading-[1.8] text-ink/70">
-              Professionally I sit at the intersection of design and engineering, and I've been there long enough to see what goes wrong when the two are separated. The handoff problem is real. Someone understands the users, someone else designs the system, a third person writes the code, and by the time it ships the original insight is three translations removed from the product. I've built my career being all three of those people.
+              My professional journey has taken me through information technology, design, human-computer interaction and software engineering. Each chapter has given me a different perspective on how people interact with technology and how businesses use it to solve problems.
             </p>
             <p className="text-[16px] leading-[1.8] text-ink/70">
-              Right now I'm at AHEAD building Hatch, an enterprise IT lifecycle management platform, in Elixir, Phoenix LiveView, and React. I own features from the first conversation about requirements through to code running in production.
+              What interests me most is the space where these disciplines come together. At AHEAD, I worked across proprietary, internally developed enterprise applications, combining research, design and software development. At NFI, I communicated usability findings to executive leadership and collaborated with operations and engineering teams.
             </p>
             <p className="text-[16px] leading-[1.8] text-ink/70">
-              Before that I spent nine years at NFI Industries leading the design and engineering of a Transportation Management System now used company-wide. Built the design system, owned the architecture, mentored the team, presented to the C-suite. End-user workload dropped by more than 50%, which is the kind of outcome that makes the work feel worth it.
+              AI has changed how I approach research, design and software development. I use ChatGPT, Codex, Claude Code and Cursor alongside prompt engineering, context engineering and agentic workflows. What interests me is what becomes possible when curiosity, experience and technology work together.
             </p>
           </div>
 
@@ -153,7 +153,7 @@ export default function AboutPage() {
         <div className="py-14 pb-20">
           <p className="font-mono text-[11px] tracking-[0.1em] text-brass uppercase mb-3">What I'm looking for</p>
           <p className="text-[17px] leading-[1.6] text-ink/60 max-w-[520px] mb-12">
-            I'm open to the right opportunity. Here's what that actually looks like.
+            I'm interested in opportunities where I can contribute to the direction of a product and help teams create meaningful experiences.
           </p>
           <div className="divide-y divide-black/[0.06]">
             {lookingFor.map((item, i) => (
