@@ -48,7 +48,7 @@ export function HeroSection() {
 
         <Reveal delay={220}>
           <p className="text-[17px] leading-[1.6] text-ink/70 max-w-[600px] mb-10">
-            Understanding why things work, why they don’t, and what we can do to make them better. My work brings together human-computer interaction, design, software engineering and applied AI. I enjoy making complex problems easier to understand, connecting people and ideas, and turning that understanding into something useful. Understand · Connect · Create.
+            Understanding why things work, why they don’t, and what we can do to make them better. My work brings together human-computer interaction, design, software engineering and applied AI. I enjoy making complex problems easier to understand, connecting people and ideas, and turning that understanding into something useful. Understand · Connect · Create. M.S. in Human-Computer Interaction, DePaul University.
           </p>
         </Reveal>
 
