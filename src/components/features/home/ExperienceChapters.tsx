@@ -26,7 +26,7 @@ const chapters: Chapter[] = [
     years: '2017 – 25',
     title: 'UX Designer',
     company: 'NFI Industries',
-    body: 'At NFI, I worked at the intersection of logistics, HCI and frontend engineering. I conducted contextual research, communicated usability findings to executive leadership and facilitated conversations between operations and developers. My work extended into component architecture, design systems, accessibility and frontend modernization.',
+    body: 'At NFI, I worked at the intersection of logistics, HCI and frontend engineering. I conducted contextual research, communicated usability findings to executive leadership and facilitated conversations between operations and developers. My work extended into component architecture, design systems, accessibility and frontend modernization, helping reduce end-user operational workload by 50%.',
     tags: ['UX research', 'Design systems', 'Figma', 'React', 'Elixir'],
   },
   {
