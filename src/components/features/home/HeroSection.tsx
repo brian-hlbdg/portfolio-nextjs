@@ -42,13 +42,13 @@ export function HeroSection() {
             className="font-sans font-black leading-[0.98] tracking-[-0.02em] mb-8 text-ink"
             style={{ fontSize: 'clamp(40px, 6vw, 72px)' }}
           >
-            I enjoy figuring things out.
+            Understanding complexity. Creating possibilities.
           </h1>
         </Reveal>
 
         <Reveal delay={220}>
           <p className="text-[17px] leading-[1.6] text-ink/70 max-w-[600px] mb-10">
-            Understanding why things work, why they don’t, and what we can do to make them better. My work brings together human-computer interaction, design, software engineering and applied AI. I enjoy making complex problems easier to understand, connecting people and ideas, and turning that understanding into something useful. Understand · Connect · Create. M.S. in Human-Computer Interaction, DePaul University.
+            My work brings together human-computer interaction, design, software engineering and applied AI. I connect people, ideas and technology to turn complex problems into meaningful solutions. Understand · Connect · Create. M.S. in Human-Computer Interaction, DePaul University.
           </p>
         </Reveal>
 
