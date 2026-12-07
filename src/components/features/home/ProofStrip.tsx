@@ -1,9 +1,9 @@
 import { Reveal } from '@/components/ui/Reveal';
 
 const stats = [
-  { figure: '15 yrs',  label: 'HCI research and production engineering' },
-  { figure: '50%+',    label: 'less end-user workload, NFI TMS' },
-  { figure: 'M.S. HCI', label: 'DePaul University, 2018' },
+  { figure: 'Research', label: 'Understanding people, business processes and technical constraints before deciding what to build.' },
+  { figure: 'Lead', label: 'Bringing people together, communicating ideas and helping teams make informed decisions.' },
+  { figure: 'Engineer', label: 'Turning ideas into working software through design, development and applied intelligence.' },
 ];
 
 export function ProofStrip() {

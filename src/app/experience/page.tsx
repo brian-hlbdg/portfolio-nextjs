@@ -8,45 +8,81 @@ export const metadata = {
 
 const roles = [
   {
-    company: 'AHEAD',
-    period: '2026 – now',
-    role: 'Senior Software Engineer',
-    description: 'At AHEAD, I work on Hatch, an enterprise IT lifecycle management platform. My work spans design and development, from understanding what customers need to working through the data, architecture and interface that support those needs.',
-    contributions: [
-      'Took responsibility for features from the data model and API through the LiveView or React interface, testing and release.',
-      'Worked through code reviews with other engineers, using their feedback to improve database design, security and how we retrieve data.',
-      'Designed and implemented a capability matrix used by enterprise customers. A shared read model keeps data retrieval separate from the interface.',
-      'Used contextual inquiry and task analysis to understand the problem before designing the data model, helping reduce rework.',
-      'Contributed to reusable components, engineering standards and documentation that other teams can build on.',
+    "company": "AHEAD",
+    "period": "2026",
+    "role": "Senior Software Developer & UX Designer",
+    "description": "My work brought design and software development together across proprietary, internally developed enterprise applications, connecting operational needs with interfaces, application logic and production delivery.",
+    "contributions": [
+      "Translated business requirements into user-facing interfaces, data models and connected workflows across enterprise applications.",
+      "Used contextual inquiry and task analysis to understand operational needs before designing solutions.",
+      "Collaborated with engineers through architectural and code reviews to improve database design, security and query structure.",
+      "Developed, tested and delivered features across application layers, contributing to reusable components and documentation.",
+      "Applied AI-assisted engineering to explore implementation approaches, troubleshoot software, review code and support delivery.",
+      "Took responsibility for features from the data model and API through the LiveView or React interface, testing and release.",
+      "Worked through code reviews with other engineers, using their feedback to improve database design, security and how we retrieve data.",
+      "Used contextual inquiry and task analysis to understand the problem before designing the data model, helping reduce rework.",
+      "Contributed to reusable components, engineering standards and documentation that other teams can build on."
     ],
-    tags: ['React', 'TypeScript', 'Elixir', 'Phoenix LiveView', 'PostgreSQL', 'Feature Delivery'],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Elixir",
+      "Phoenix LiveView",
+      "PostgreSQL",
+      "Applied AI"
+    ]
   },
   {
-    company: 'NFI Industries',
-    period: '2017 – 2025',
-    role: 'UI Engineering Lead & Design Systems',
-    description: 'At NFI, I spent eight years working on two generations of a transportation management platform used by more than 120 people daily. I learned a great deal about logistics by spending time with the people doing the work. That understanding helped guide our research, design system and frontend development.',
-    contributions: [
-      'Led feature development for the transportation management system, from research and design through frontend implementation. Our work helped reduce operational workload for coordinators by 50%.',
-      'Built a component library in LiveView and Tailwind that became the shared foundation for TMS modules and new features.',
-      'Worked with and mentored engineers on component design, accessibility and shared standards. Design critiques and code reviews helped us build more consistently across teams.',
-      'Facilitated more than 20 event storming workshops, bringing engineering, product and operations together to understand workflows before deciding how to build them.',
-      'Made WCAG accessibility standards part of our design and development practices, including engineering reviews.',
+    "company": "NFI Industries",
+    "period": "2017 – 2025",
+    "role": "UX Designer",
+    "description": "I worked across research, design and frontend engineering for transportation management software, learning about logistics from the people doing the work.",
+    "contributions": [
+      "Conducted contextual research and communicated usability findings to C-suite stakeholders to inform product decisions.",
+      "Translated complex operational workflows into interface designs and frontend implementations.",
+      "Facilitated event storming and cross-functional collaboration among engineering, product and operations.",
+      "Contributed to component architecture, Storybook, design systems, accessibility and frontend modernization, supporting shared development standards.",
+      "Used AI-assisted exploration and development to support design and frontend work.",
+      "Led feature development for the transportation management system, from research and design through frontend implementation. Our work helped reduce operational workload for coordinators by 50%.",
+      "Built a component library in LiveView and Tailwind that became the shared foundation for TMS modules and new features.",
+      "Worked with and mentored engineers on component design, accessibility and shared standards. Design critiques and code reviews helped us build more consistently across teams.",
+      "Facilitated more than 20 event storming workshops, bringing engineering, product and operations together to understand workflows before deciding how to build them.",
+      "Made WCAG accessibility standards part of our design and development practices, including engineering reviews.",
+      "Worked on two generations of a transportation management platform used by more than 120 people daily."
     ],
-    tags: ['React', 'TypeScript', 'Design Systems', 'Component Architecture', 'Elixir', 'Phoenix LiveView', 'Tailwind CSS', 'Accessibility', 'Team Leadership'],
+    "tags": [
+      "React",
+      "TypeScript",
+      "Design Systems",
+      "Storybook",
+      "Elixir",
+      "Phoenix LiveView",
+      "Tailwind CSS",
+      "Accessibility",
+      "Applied AI"
+    ]
   },
   {
-    company: 'Calamos Investments',
-    period: '2015 – 2017',
-    role: 'Web Developer, Financial Services',
-    description: 'As the sole web developer at Calamos, I worked on investment tools and the corporate website. It was a different kind of challenge: making complex financial information easier to understand while respecting the compliance requirements of the industry.',
-    contributions: [
-      'Built an interactive dashboard to help individual and institutional investors navigate complex portfolio information.',
-      'Rebuilt the corporate website while working through compliance and legal reviews. User engagement improved by 35% and bounce rate fell by 28%.',
-      'Created Sitecore templates that helped editorial and marketing teams manage content more efficiently, reducing content operations time by 60%.',
-      'Built campaign microsites and landing pages, working within compliance requirements to support lead generation.',
+    "company": "Calamos Investments",
+    "period": "2015 – 2017",
+    "role": "Web Developer, Financial Services",
+    "description": "I worked on the corporate website in a regulated financial services environment, balancing design, technical requirements and business needs.",
+    "contributions": [
+      "Developed and maintained public-facing website pages and sections.",
+      "Contributed to the migration to Bootstrap, supporting responsive and consistent frontend patterns.",
+      "Delivered targeted redesigns and Sitecore content integration.",
+      "Supported marketing and editorial needs within compliance requirements.",
+      "Built an interactive dashboard to help individual and institutional investors navigate complex portfolio information.",
+      "Rebuilt the corporate website while working through compliance and legal reviews. User engagement improved by 35% and bounce rate fell by 28%.",
+      "Created Sitecore templates that helped editorial and marketing teams manage content more efficiently, reducing content operations time by 60%.",
+      "Built campaign microsites and landing pages, working within compliance requirements to support lead generation."
     ],
-    tags: ['Financial Services UI', 'JavaScript', 'Data Visualization', 'Sitecore CMS', 'Regulated Environment', 'Bootstrap'],
+    "tags": [
+      "JavaScript",
+      "Sitecore CMS",
+      "Bootstrap",
+      "Financial Services UI"
+    ]
   },
   {
     company: 'GKIC · PMall',

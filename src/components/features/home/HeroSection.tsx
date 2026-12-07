@@ -33,7 +33,7 @@ export function HeroSection() {
 
         <Reveal delay={0} as="p" className="font-mono text-[11px] tracking-[0.1em] text-ink/50 mb-8 flex items-center gap-2">
           <span className="inline-block w-[7px] h-[7px] rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
-          DESIGN & TECHNOLOGY · AHEAD / CHICAGO
+          DESIGN · TECHNOLOGY · APPLIED AI / CHICAGO
           {time && <span className="ml-1">{time} CT</span>}
         </Reveal>
 
@@ -42,13 +42,13 @@ export function HeroSection() {
             className="font-sans font-black leading-[0.98] tracking-[-0.02em] mb-8 text-ink"
             style={{ fontSize: 'clamp(40px, 6vw, 72px)' }}
           >
-            I enjoy figuring things out.
+            Understanding complexity. Creating possibilities.
           </h1>
         </Reveal>
 
         <Reveal delay={220}>
           <p className="text-[17px] leading-[1.6] text-ink/70 max-w-[600px] mb-10">
-            Understanding why things work, why they don’t, and what we can do to make them better. I bring people, design and technology together to solve complex problems and create experiences that feel good to use. M.S. in Human-Computer Interaction, DePaul University.
+            My work brings together human-computer interaction, design, software engineering and applied AI. I connect people, ideas and technology to turn complex problems into meaningful solutions. Understand · Connect · Create. M.S. in Human-Computer Interaction, DePaul University.
           </p>
         </Reveal>
 

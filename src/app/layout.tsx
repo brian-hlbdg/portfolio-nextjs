@@ -18,7 +18,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata = {
   title: {
-    default: 'Brian Hall · Full-Stack Engineer & HCI Researcher',
+    default: 'Brian Hall · Design, Technology & Applied AI',
     template: '%s · Brian Hall',
   },
   icons: {
@@ -26,7 +26,7 @@ export const metadata = {
     apple: [{ url: '/apple-icon.png' }],
   },
   description:
-    'Full-stack engineer with an M.S. in HCI. Fifteen years from contextual inquiry to production Elixir and React. Chicago.',
+    'Brian Hall is a Chicago-based design and technology professional combining HCI research, software engineering, cross-functional leadership and applied AI.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
