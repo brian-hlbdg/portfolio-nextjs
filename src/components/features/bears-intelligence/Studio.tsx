@@ -26,6 +26,7 @@ import {getPlayerBeyond} from './beyondData';
 import {Spotlight} from './Spotlight';
 import {SAMPLE_SPOTLIGHTS} from './spotlightData';
 import {OrgExperience} from './OrgExperience';
+import {Changelog} from './Changelog';
 import './studio.css';
 import {readNavigation,navigationUrl,type NavigationState} from './navigationState';
 
@@ -119,6 +120,7 @@ export default function Studio({lab=false}:{lab?:boolean}){
       {lab&&<><section className="bi-section-title"><div><small>SPOTLIGHT LAB</small><h2>Intelligence Spotlight</h2></div><p>Broadcast-inspired presentation variants · sample data.</p></section><div className="bi-spotlight-lab">{SAMPLE_SPOTLIGHTS.map(e=><Spotlight key={e.id} entry={e}/>)}</div></>}
       </>}
     </div>
+    <Changelog/>
     <footer className="bi-footer">{source==='Sample'?'Design prototype · Sample statistics':'Data: nflverse / nflfastR · CC BY 4.0 · Regular season'} · Independent, unofficial Bears project</footer>
   </main>;
 }
