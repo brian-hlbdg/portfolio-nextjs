@@ -1,6 +1,7 @@
 'use client';
 import {useState} from 'react';
 import {laneLabels,type RushingProfile,type RushLane} from './rushing';
+import {MetricInfo} from './MetricInfo';
 
 type Metric='ypc'|'attempts'|'yards'|'epa'|'touchdowns'|'explosive10';
 const metrics:Record<Metric,string>={ypc:'Yds / carry',attempts:'Attempts',yards:'Yards',epa:'EPA / carry',touchdowns:'TDs',explosive10:'10+ yd runs'};
@@ -37,7 +38,7 @@ export function RushingCorridors({profile}:{profile:RushingProfile}){
       <div className="bi-rush-back" aria-hidden="true">RB</div>
     </div>
     <p className="bi-legend">Width: relative attempts · orange: above league yards/carry · blue: below · gray: unavailable.</p>
-    {active&&<div className="bi-detail" aria-live="polite"><div><small>SELECTED GAP</small><h3>{laneLabels[active.id]}</h3></div><div><strong>{active.attempts}</strong><small>ATTEMPTS</small></div><div><strong>{format(value(active,'ypc'),'ypc')}</strong><small>YDS / CARRY</small></div><div><strong>{active.leagueYpc===null?'—':active.leagueYpc.toFixed(1)}</strong><small>LEAGUE YPC</small></div></div>}
+    {active&&<div className="bi-detail" aria-live="polite"><div><small>SELECTED GAP</small><h3>{laneLabels[active.id]}</h3></div><div><strong>{active.attempts}</strong><small>ATTEMPTS</small></div><div><strong>{format(value(active,'ypc'),'ypc')}</strong><small>YDS / CARRY <MetricInfo metricId="ypc"/></small></div><div><strong>{active.leagueYpc===null?'—':active.leagueYpc.toFixed(1)}</strong><small>LEAGUE YPC <MetricInfo metricId="league_ypc"/></small></div></div>}
     <p className="bi-insight">{best?'Largest eligible YPC difference vs league: '+laneLabels[best.id]+' ('+(best.yards/best.attempts-(best.leagueYpc??0)).toFixed(1)+' yards; '+best.attempts+' attempts).':'No gap has at least 10 attempts and a league benchmark.'} {unknown?.attempts?unknown.attempts+' unclassified carries are included in season totals but omitted from the field.':''}</p>
   </section>
 }

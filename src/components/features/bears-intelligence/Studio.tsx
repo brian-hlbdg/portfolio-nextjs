@@ -21,6 +21,12 @@ import { GamePicker } from './GamePicker';
 import { MatchupExperience } from './MatchupExperience';
 import CurrentTeamContext from './CurrentTeamContext';
 import DataFreshness from './DataFreshness';
+import {BeyondNumbers} from './BeyondNumbers';
+import {getPlayerBeyond} from './beyondData';
+import {Spotlight} from './Spotlight';
+import {SAMPLE_SPOTLIGHTS} from './spotlightData';
+import {OrgExperience} from './OrgExperience';
+import {Changelog} from './Changelog';
 import './studio.css';
 import {readNavigation,navigationUrl,type NavigationState} from './navigationState';
 
@@ -28,7 +34,7 @@ export default function Studio({lab=false}:{lab?:boolean}){
   const defaultSeason=lab?2025:2026;
   const [navigation,setNavigation]=useState<NavigationState>({view:'Team',season:defaultSeason});
   const [navigationReady,setNavigationReady]=useState(lab);
-  const {view,season,opponent,game,player}=navigation;
+  const {view,season,opponent,game,player,section,subject}=navigation;
   useEffect(()=>{
     if(lab)return;
     const restore=()=>{setNavigation(readNavigation(window.location.search,defaultSeason));setNavigationReady(true);};
@@ -81,7 +87,7 @@ export default function Studio({lab=false}:{lab?:boolean}){
       </div>
     </header>
       <nav className="bi-primary-nav" aria-label="Intelligence experiences">
-        {(['Team','Player','Game','Matchup'] as const).map((v,i)=><button type="button" key={v} aria-current={view===v?'page':undefined} onClick={()=>{if(v!==view){changeView(v);window.scrollTo({top:0,behavior:'instant'});}if(v!=='Player'&&source==='Sample'){setSource('nflverse');setFile(null);setError(null)}}}><small>0{i+1}</small><span>{v}</span><span className="bi-nav-description">{({Player:'Individual performance',Team:'Season identity',Game:'Drive explorer',Matchup:'Opponent comparison'})[v]}</span></button>)}
+        {(['Team','Player','Game','Matchup','Org'] as const).map((v,i)=><button type="button" key={v} aria-current={view===v?'page':undefined} onClick={()=>{if(v!==view){changeView(v);window.scrollTo({top:0,behavior:'instant'});}if(v!=='Player'&&source==='Sample'){setSource('nflverse');setFile(null);setError(null)}}}><small>0{i+1}</small><span>{v==='Org'?'Org':v}</span><span className="bi-nav-description">{({Player:'Individual performance',Team:'Season identity',Game:'Drive explorer',Matchup:'Opponent comparison',Org:'Coaches & front office'})[v]}</span></button>)}
       </nav>
     <div className={"bi-toolbar bi-context-bar"+(view==='Player'||view==='Game'?' bi-context-player':'')}>
       <div className="bi-context-controls">
@@ -95,7 +101,7 @@ export default function Studio({lab=false}:{lab?:boolean}){
     <div className="bi-preview" id="bi-analytics-content" tabIndex={-1} aria-busy={source==='nflverse'&&!file&&!error} style={{maxWidth:mode==='Components'&&device==='Mobile'?390:mode==='Components'&&device==='Tablet'?768:1440}}>
       {!lab&&view==='Team'&&season===2026&&<CurrentTeamContext onGames={()=>changeView('Game')} onMatchup={openMatchup}/>}
       {error&&source==='nflverse'&&<section className="bi-panel bi-retry-panel" role="alert"><h2>Unable to load season data</h2><p>{error}</p><button type="button" onClick={()=>{setError(null);setFile(null);setRetry(n=>n+1)}}>Retry dataset</button></section>}
-      {mode==='Components'&&state!=='Ready'?<section className="bi-panel" role="status"><h2>{state==='Loading'?'Loading analytics…':state==='Empty'?'No opportunities recorded':'Analytics unavailable'}</h2><p>Simulated preview state.</p><button onClick={()=>setState('Ready')}>Reset</button></section>:view==='Matchup'?(file?.season===season?<MatchupExperience key={'matchup-'+season} file={file} initialOpponent={opponent} onOpponentChange={id=>navigate({opponent:id})}/>:<section className="bi-panel" role="status"><h2>{error?'Matchup dataset unavailable':'Loading matchup intelligence'}</h2><p>{error??'Retrieving season data…'}</p></section>):view==='Game'?<GameExperience key={'game-'+season} games={file?.season===season?file.games:undefined} season={season} lab={lab} onMatchup={openMatchup} selectedGameId={game} onGameChange={id=>navigate({game:id})}/>:view==='Team'?(file?.season===season?<TeamExperience key={'team-'+season} file={file} onMatchup={!lab&&season===2026?id=>{openMatchup(id);window.scrollTo({top:0,behavior:'instant'})}:undefined}/>:<section className="bi-panel" role="status"><h2>{error?'Team dataset unavailable':'Loading team intelligence'}</h2><p>{error??'Retrieving season data…'}</p></section>):!current||!shownPlayer?<section className="bi-panel" role="status"><h2>{playerMissing?'Player not on selected roster':error||file?'Season roster unavailable':'Loading season roster'}</h2><p>{playerMissing?'The selected player is not listed on the '+(source==='Sample'?'sample':season)+' roster. Choose another player or return to a season where this player is listed.':error??(file?'The season file has no roster. The selected season may not have been published yet.':'Retrieving the selected season dataset…')}</p></section>:<>
+      {mode==='Components'&&state!=='Ready'?<section className="bi-panel" role="status"><h2>{state==='Loading'?'Loading analytics…':state==='Empty'?'No opportunities recorded':'Analytics unavailable'}</h2><p>Simulated preview state.</p><button onClick={()=>setState('Ready')}>Reset</button></section>:view==='Org'?<OrgExperience initialSection={section} initialSubject={subject} onSectionChange={s=>navigate({section:s,subject:undefined})} onSubjectChange={id=>navigate({subject:id})} season={season}/>:view==='Matchup'?(file?.season===season?<MatchupExperience key={'matchup-'+season} file={file} initialOpponent={opponent} onOpponentChange={id=>navigate({opponent:id})}/>:<section className="bi-panel" role="status"><h2>{error?'Matchup dataset unavailable':'Loading matchup intelligence'}</h2><p>{error??'Retrieving season data…'}</p></section>):view==='Game'?<GameExperience key={'game-'+season} games={file?.season===season?file.games:undefined} season={season} lab={lab} onMatchup={openMatchup} selectedGameId={game} onGameChange={id=>navigate({game:id})}/>:view==='Team'?(file?.season===season?<TeamExperience key={'team-'+season} file={file} onMatchup={!lab&&season===2026?id=>{openMatchup(id);window.scrollTo({top:0,behavior:'instant'})}:undefined}/>:<section className="bi-panel" role="status"><h2>{error?'Team dataset unavailable':'Loading team intelligence'}</h2><p>{error??'Retrieving season data…'}</p></section>):!current||!shownPlayer?<section className="bi-panel" role="status"><h2>{playerMissing?'Player not on selected roster':error||file?'Season roster unavailable':'Loading season roster'}</h2><p>{playerMissing?'The selected player is not listed on the '+(source==='Sample'?'sample':season)+' roster. Choose another player or return to a season where this player is listed.':error??(file?'The season file has no roster. The selected season may not have been published yet.':'Retrieving the selected season dataset…')}</p></section>:<>
       <PlayerHero key={current.id+'-'+season+'-'+source} player={shownPlayer} sample={source==='Sample'} season={season} profile={current.profile}/>
       <section className="bi-section-title"><div><small>02 / SEASON INTELLIGENCE</small><h2>Reading the season</h2></div><p>{source==='Sample'?'Performance, tendencies and context. All numbers are illustrative.':file?.season===season?'Regular season · nflverse · retrieved '+file.retrievedAt.slice(0,10):'Regular season analytics'}</p></section>
       <div className={'bi-grid '+(mode==='Components'?'bi-stack':'')}>
@@ -110,8 +116,11 @@ export default function Studio({lab=false}:{lab?:boolean}){
       </div>
       {defense&&isDefender&&<><section className="bi-section-title"><div><small>05 / DEFENSIVE INTELLIGENCE</small><h2>Protecting Chicago</h2></div><p>Team results against opposing offenses.</p></section><div className="bi-grid"><CoverageTerritory key={'coverage-'+season} data={defense}/><RunDefense key={'run-defense-'+season} data={defense}/></div></>}
       {redzone&&!isDefender?<><section className="bi-section-title"><div><small>05 / SITUATIONAL INTELLIGENCE</small><h2>The scoring zone</h2></div><p>Team scoring efficiency and individual opportunities inside the 20.</p></section><div className="bi-grid"><RedZoneField key={'rz-field-'+season+'-'+source} data={redzone}/><RedZoneOpportunities data={redzone} player={current}/><RedZonePlayMix data={redzone}/></div></>:source==='nflverse'&&file&&!isDefender?<section className="bi-panel bi-rz-unavailable"><h2>Red-zone intelligence</h2><p>Scoring analysis is not available in this season dataset.</p></section>:null}
+      {(()=>{const beyond=current?getPlayerBeyond(current.id,current.gsisId):undefined;return beyond&&<><section className="bi-section-title"><div><small>06 / BEYOND THE NUMBERS</small><h2>Stories and trivia</h2></div><p>Curated facts and trivia — independent of analytics pipeline.</p></section><div className="bi-grid"><section className="bi-panel bi-beyond-panel"><BeyondNumbers key={current.id+'-'+season} data={beyond} playerId={current.id}/></section></div></>;})()}
+      {lab&&<><section className="bi-section-title"><div><small>SPOTLIGHT LAB</small><h2>Intelligence Spotlight</h2></div><p>Broadcast-inspired presentation variants · sample data.</p></section><div className="bi-spotlight-lab">{SAMPLE_SPOTLIGHTS.map(e=><Spotlight key={e.id} entry={e}/>)}</div></>}
       </>}
     </div>
+    <Changelog/>
     <footer className="bi-footer">{source==='Sample'?'Design prototype · Sample statistics':'Data: nflverse / nflfastR · CC BY 4.0 · Regular season'} · Independent, unofficial Bears project</footer>
   </main>;
 }
