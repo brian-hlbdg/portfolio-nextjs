@@ -249,6 +249,30 @@ def run(year):
     except (OSError,ValueError,KeyError) as exc:
         print(f"Depth chart unavailable: {exc}",file=sys.stderr)
         result["depthChart"]=None
+    # Injury availability — latest reported week per player
+    injury_map: dict[str, dict] = {}
+    try:
+        injury_rows, _ = load("injuries", f"injuries_{year}.csv.gz")
+        for row in injury_rows:
+            if row.get("team") != "CHI" or row.get("season_type") not in ("REG", ""):
+                continue
+            pid = row.get("gsis_id", "")
+            status = (row.get("report_status") or "").strip()
+            if not pid or pid == "NA" or not status:
+                continue
+            try:
+                week = int(row.get("week", 0))
+            except (ValueError, TypeError):
+                continue
+            if pid not in injury_map or week > injury_map[pid]["week"]:
+                injury_map[pid] = {
+                    "status": status,
+                    "injury": (row.get("report_primary_injury") or "").strip(),
+                    "week": week,
+                }
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"Injury data unavailable: {exc}", file=sys.stderr)
+
     result["roster"]=[]
     seen=set()
     for r in roster:
@@ -258,7 +282,7 @@ def run(year):
         if not name or name=="NA":continue
         seen.add(pid)
         jersey=num(r,"jersey_number")
-        result["roster"].append({"gsisId":pid,"espnId":ids.get(pid),"name":name,"number":int(jersey) if jersey is not None else None,"position":r.get("position") or "POS","profile":roster_profile(r),"depth":depth_ranks.get("gsis:"+pid) or depth_ranks.get("espn:"+str(ids.get(pid)))})
+        result["roster"].append({"gsisId":pid,"espnId":ids.get(pid),"name":name,"number":int(jersey) if jersey is not None else None,"position":r.get("position") or "POS","profile":roster_profile(r),"depth":depth_ranks.get("gsis:"+pid) or depth_ranks.get("espn:"+str(ids.get(pid))),"injury":injury_map.get(pid)})
     if not result["roster"]:raise ValueError("No Chicago roster entries; verify roster schema")
     dest=Path("public/data/bears-intelligence")/f"{year}.json"
     dest.parent.mkdir(parents=True,exist_ok=True)

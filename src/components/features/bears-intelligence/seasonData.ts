@@ -12,7 +12,7 @@ import type { AnalyticsSnapshot, ConversionBucket, WeeklyRating } from './analyt
 export interface SeasonFile {
   season: number; source: 'nflverse'; retrievedAt: string; sourceModified: string|null;
   leagueRating: number|null; thirdDown: ConversionBucket[];
-  roster?: {gsisId:string;espnId:string|null;name:string;number:number|null;position:string;profile?:PlayerSeasonProfile;depth?:{rank:number;position:string|null;group:string|null}|null}[];
+  roster?: {gsisId:string;espnId:string|null;name:string;number:number|null;position:string;profile?:PlayerSeasonProfile;depth?:{rank:number;position:string|null;group:string|null}|null;injury?:{status:string;injury:string;week:number}|null}[];
   depthChart?:{source:string;asOf:string}|null;
   qualifiedPassers?:number;
   rushing?:RushingProfile[];

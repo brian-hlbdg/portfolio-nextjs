@@ -1,7 +1,21 @@
 'use client';
 import { useRef,useState } from 'react';
-import type { Player } from './data';
+import type { Player,InjuryStatus } from './data';
 type RosterPlayer=Player&{depth?:{rank:number;position:string|null;group:string|null}|null};
+
+const INJURY_SEVERITY:Record<string,{cls:string;short:string}>={
+  'Out':        {cls:'bi-inj-out',      short:'OUT'},
+  'Doubtful':   {cls:'bi-inj-doubtful', short:'DBT'},
+  'Questionable':{cls:'bi-inj-q',       short:'Q'},
+  'IR':         {cls:'bi-inj-out',      short:'IR'},
+  'PUP':        {cls:'bi-inj-out',      short:'PUP'},
+};
+function InjuryBadge({inj,long=false}:{inj:InjuryStatus;long?:boolean}){
+  const s=INJURY_SEVERITY[inj.status];
+  if(!s)return null;
+  const label=long?inj.status+(inj.injury?' · '+inj.injury:''):s.short;
+  return <span className={'bi-inj-badge '+s.cls} title={inj.status+(inj.injury?' — '+inj.injury:'')}>{label}</span>;
+}
 const positionOrder=['QB','RB','HB','FB','WR','TE','LT','LG','C','RG','RT','OT','OG','T','G','OL','DE','LDE','RDE','DT','NT','DL','EDGE','LB','ILB','MLB','OLB','SLB','WLB','CB','LCB','RCB','NB','DB','S','FS','SS','K','P','LS','KR','PR'];
 const posRank=(p:RosterPlayer)=>{const n=positionOrder.indexOf(p.position.toUpperCase());return n<0?999:n};
 const depthTier=(p:RosterPlayer)=>p.depth?.rank===1?1:p.depth?.rank===2?2:p.depth&&p.depth.rank>=3?3:4;
@@ -23,7 +37,7 @@ export function PlayerPicker({players,selected,onSelect,sample=true,depthAsOf}:{
   return <div className="bi-picker bi-picker-navigation">
     <button type="button" className="bi-player-step" disabled={index<=0} onClick={()=>step(-1)} aria-label="Previous player">‹</button>
     <button ref={trigger} type="button" className="bi-picker-trigger" aria-haspopup="dialog" onClick={open}>
-      <span className="bi-picker-number">{player&&player.number>=0?player.number:'—'}</span><span>{player?.name??'Choose a player'}<small>{player?.position??'ROSTER'} · SELECT PLAYER</small></span><span aria-hidden="true">⌄</span>
+      <span className="bi-picker-number">{player&&player.number>=0?player.number:'—'}</span><span>{player?.name??'Choose a player'}{player?.injury&&<InjuryBadge inj={player.injury}/>}<small>{player?.position??'ROSTER'} · SELECT PLAYER</small></span><span aria-hidden="true">⌄</span>
     </button>
     <button type="button" className="bi-player-step" disabled={index>=ordered.length-1} onClick={()=>step(1)} aria-label="Next player">›</button>
     <dialog ref={dialog} className="bi-picker-dialog" aria-label="Choose a player" onClose={()=>trigger.current?.focus({preventScroll:true})} onClick={e=>{if(e.target===e.currentTarget)close();}}>
@@ -36,7 +50,7 @@ export function PlayerPicker({players,selected,onSelect,sample=true,depthAsOf}:{
         <div className="bi-picker-results">{[1,2,3,4].map(tier=>{const rows=matches.filter(({p})=>depthTier(p)===tier);return rows.length?<section key={tier} className="bi-depth-group"><h3>{tierLabels[tier-1]} <span>{rows.length}</span></h3>{rows.map(({p,i})=><button key={p.id} ref={selected===i?selectedRow:undefined} type="button" aria-pressed={selected===i} onClick={()=>{onSelect(i);close();}}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {p.id.startsWith('gsis:')?<span className="bi-picker-placeholder" aria-hidden="true">{p.number>=0?p.number:p.position}</span>:<img src={'https://a.espncdn.com/i/headshots/nfl/players/full/'+p.id+'.png'} alt="" loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden';}}/>}
-          <span><strong>{p.name}</strong><small>#{p.number>=0?p.number:'—'} / {p.position}{p.depth?.position&&p.depth.position!==p.position?' · '+p.depth.position:''}{p.depth?' · Depth '+p.depth.rank:''}</small></span><span aria-hidden="true">{i===selected?'✓':'→'}</span>
+          <span><strong>{p.name}{p.injury&&<InjuryBadge inj={p.injury} long/>}</strong><small>#{p.number>=0?p.number:'—'} / {p.position}{p.depth?.position&&p.depth.position!==p.position?' · '+p.depth.position:''}{p.depth?' · Depth '+p.depth.rank:''}</small></span><span aria-hidden="true">{i===selected?'✓':'→'}</span>
         </button>)}</section>:null})}{!matches.length&&<p>No matching players.</p>}</div>
       </div>
     </dialog>
