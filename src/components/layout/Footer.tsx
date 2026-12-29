@@ -18,7 +18,7 @@ export function Footer() {
           className="font-sans font-black leading-[1.05] tracking-[-0.02em] text-white mb-8 max-w-[620px]"
           style={{ fontSize: 'clamp(28px, 4vw, 48px)' }}
         >
-          Need someone who can research it, design it and ship it?
+          It starts with a conversation.
         </h2>
 
         {/* CTAs */}
