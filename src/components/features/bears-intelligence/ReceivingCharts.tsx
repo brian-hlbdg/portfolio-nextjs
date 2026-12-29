@@ -1,6 +1,7 @@
 'use client';
 import {useState} from 'react';
 import type {ReceivingProfile} from './receiving';
+import {MetricInfo} from './MetricInfo';
 type Metric='targets'|'receptions'|'yards'|'catch';
 const labels:Record<Metric,string>={targets:'Targets',receptions:'Receptions',yards:'Yards',catch:'Catch %'};
 const pct=(n:number,d:number)=>d?(100*n/d).toFixed(1)+'%':'—';
@@ -35,7 +36,7 @@ export function AfterCatch({profile:p}:{profile:ReceivingProfile}){
   const yacPer=p.yac!==null&&p.yacReceptions?p.yac/p.yacReceptions:null;
   return <section className="bi-panel"><header className="bi-heading"><div><small>RECEIVING EFFICIENCY</small><h2>After the catch</h2><p>Production beyond the point of reception</p></div></header>
     <div className="bi-highlight"><strong>{p.yac??'—'}</strong><span>Recorded yards after catch</span></div>
-    <div className="bi-receiver-kpis">{[['Receiving yards',p.yards],['YAC / measured catch',yacPer===null?'—':yacPer.toFixed(1)],['Avg. target depth',p.adot===null?'—':p.adot.toFixed(1)+' yd'],['First downs',p.firstDowns],['20+ yd catches',p.explosive20],['Catch rate',pct(p.receptions,p.targets)]].map(([label,v])=><div key={label}><small>{label}</small><strong>{v}</strong></div>)}</div>
+    <div className="bi-receiver-kpis">{([['Receiving yards',p.yards,undefined],['YAC / measured catch',yacPer===null?'—':yacPer.toFixed(1),'yac'],['Avg. target depth',p.adot===null?'—':p.adot.toFixed(1)+' yd','adot'],['First downs',p.firstDowns,undefined],['20+ yd catches',p.explosive20,undefined],['Catch rate',pct(p.receptions,p.targets),'completion_pct']] as [string,string|number,string|undefined][]).map(([label,v,mid])=><div key={label}><small>{label}{mid&&<MetricInfo metricId={mid}/>}</small><strong>{v}</strong></div>)}</div>
     <p className="bi-insight">YAC coverage: {p.yacReceptions} of {p.receptions} receptions. Average target depth uses targets with recorded air yards.</p>
   </section>
 }

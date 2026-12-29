@@ -2,6 +2,7 @@
 import { useEffect,useId,useState } from 'react';
 import { rate,type Metric,type Zone } from './data';
 import { passingInsight,conversionInsight,signed,type ConversionBucket,type WeeklyRating } from './analytics';
+import { MetricInfo } from './MetricInfo';
 
 type ViewMetric = Metric|'relative';
 export function Field({zones,sample=true}:{zones:readonly Zone[];sample?:boolean}){
@@ -28,7 +29,7 @@ export function Field({zones,sample=true}:{zones:readonly Zone[];sample?:boolean
       })}</div>
       <div className="bi-field-label">DEPTH BINS · NOT EXACT FIELD COORDINATES</div>
     </div>
-    <div className="bi-detail" aria-live="polite"><div><small>SELECTED ZONE</small><h3>{z.depth} · {z.direction}</h3></div><div><strong>{rate(z)===null?'—':((rate(z)??0)*100).toFixed(1)+'%'}</strong><small>COMPLETION</small></div><div><strong>{rate(z)===null||z.benchmark===null?'—':signed(((rate(z)??0)-z.benchmark)*100)+' pp'}</strong><small>{sample?'VS SAMPLE LEAGUE':'VS NFL AVERAGE'}</small></div><div><strong>{z.epa===null?'—':z.epa.toFixed(2)}</strong><small>EPA / ATT</small></div></div>
+    <div className="bi-detail" aria-live="polite"><div><small>SELECTED ZONE</small><h3>{z.depth} · {z.direction}</h3></div><div><strong>{rate(z)===null?'—':((rate(z)??0)*100).toFixed(1)+'%'}</strong><small>COMPLETION <MetricInfo metricId="completion_pct"/></small></div><div><strong>{rate(z)===null||z.benchmark===null?'—':signed(((rate(z)??0)-z.benchmark)*100)+' pp'}</strong><small>{sample?'VS SAMPLE LEAGUE':'VS NFL AVERAGE'} <MetricInfo metricId="vs_league"/></small></div><div><strong>{z.epa===null?'—':z.epa.toFixed(2)}</strong><small>EPA / ATT <MetricInfo metricId="epa_per_att"/></small></div></div>
     <p className="bi-insight">{passingInsight(zones)}</p>
   </section>;
 }

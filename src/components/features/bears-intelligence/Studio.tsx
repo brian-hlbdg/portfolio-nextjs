@@ -21,6 +21,10 @@ import { GamePicker } from './GamePicker';
 import { MatchupExperience } from './MatchupExperience';
 import CurrentTeamContext from './CurrentTeamContext';
 import DataFreshness from './DataFreshness';
+import {BeyondNumbers} from './BeyondNumbers';
+import {getPlayerBeyond} from './beyondData';
+import {Spotlight} from './Spotlight';
+import {SAMPLE_SPOTLIGHTS} from './spotlightData';
 import './studio.css';
 import {readNavigation,navigationUrl,type NavigationState} from './navigationState';
 
@@ -110,6 +114,8 @@ export default function Studio({lab=false}:{lab?:boolean}){
       </div>
       {defense&&isDefender&&<><section className="bi-section-title"><div><small>05 / DEFENSIVE INTELLIGENCE</small><h2>Protecting Chicago</h2></div><p>Team results against opposing offenses.</p></section><div className="bi-grid"><CoverageTerritory key={'coverage-'+season} data={defense}/><RunDefense key={'run-defense-'+season} data={defense}/></div></>}
       {redzone&&!isDefender?<><section className="bi-section-title"><div><small>05 / SITUATIONAL INTELLIGENCE</small><h2>The scoring zone</h2></div><p>Team scoring efficiency and individual opportunities inside the 20.</p></section><div className="bi-grid"><RedZoneField key={'rz-field-'+season+'-'+source} data={redzone}/><RedZoneOpportunities data={redzone} player={current}/><RedZonePlayMix data={redzone}/></div></>:source==='nflverse'&&file&&!isDefender?<section className="bi-panel bi-rz-unavailable"><h2>Red-zone intelligence</h2><p>Scoring analysis is not available in this season dataset.</p></section>:null}
+      {(()=>{const beyond=current?getPlayerBeyond(current.id,current.gsisId):undefined;return beyond&&<><section className="bi-section-title"><div><small>06 / BEYOND THE NUMBERS</small><h2>Stories and trivia</h2></div><p>Curated facts and trivia — independent of analytics pipeline.</p></section><div className="bi-grid"><section className="bi-panel bi-beyond-panel"><BeyondNumbers key={current.id+'-'+season} data={beyond} playerId={current.id}/></section></div></>;})()}
+      {lab&&<><section className="bi-section-title"><div><small>SPOTLIGHT LAB</small><h2>Intelligence Spotlight</h2></div><p>Broadcast-inspired presentation variants · sample data.</p></section><div className="bi-spotlight-lab">{SAMPLE_SPOTLIGHTS.map(e=><Spotlight key={e.id} entry={e}/>)}</div></>}
       </>}
     </div>
     <footer className="bi-footer">{source==='Sample'?'Design prototype · Sample statistics':'Data: nflverse / nflfastR · CC BY 4.0 · Regular season'} · Independent, unofficial Bears project</footer>
