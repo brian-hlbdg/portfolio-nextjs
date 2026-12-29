@@ -97,13 +97,19 @@ export const ORG_PEOPLE: OrgPerson[] = [
     group: 'front-office',
     currentRole: 'General Manager',
     startSeason: 2022,
-    bio: 'Ryan Poles became the Bears\' General Manager in January 2022 after nine seasons with the Kansas City Chiefs, where he earned three Super Bowl rings as part of their front office.',
+    bio: 'Ryan Poles became the Bears\' General Manager in January 2022 after nine seasons with the Kansas City Chiefs, where he earned three Super Bowl rings. A former offensive lineman at Boston College, Poles brings a player\'s perspective to roster-building — focused on culture, character, and long-term team construction.',
     career: [
       {
         organization: 'Kansas City Chiefs',
         role: 'Director of Player Personnel / Scout',
         seasons: '2013–2021',
         sourceRef: 'https://www.pro-football-reference.com/executives/PolesRy01.htm',
+      },
+      {
+        organization: 'Boston College',
+        role: 'Offensive Lineman (Player)',
+        seasons: '2007–2011',
+        sourceRef: 'https://bceagles.com/sports/football',
       },
     ],
     facts: [
@@ -118,6 +124,12 @@ export const ORG_PEOPLE: OrgPerson[] = [
         text: 'Won Super Bowl championships with Kansas City in Super Bowl LIV (2019 season), LV (2022 season), and LVIII (2023 season) as part of their front office.',
         sourceUrl: 'https://www.pro-football-reference.com/executives/PolesRy01.htm',
         sourceLabel: 'Pro Football Reference',
+      },
+      {
+        id: 'rp-player',
+        text: 'Played college football as an offensive lineman at Boston College before going undrafted in 2012, giving him a playing perspective that informs his player evaluation philosophy.',
+        sourceUrl: 'https://bceagles.com/sports/football',
+        sourceLabel: 'Boston College Athletics',
       },
       {
         id: 'rp-rebuild',

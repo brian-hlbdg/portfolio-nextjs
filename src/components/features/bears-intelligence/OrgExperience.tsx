@@ -1,6 +1,43 @@
 'use client';
-import {useState} from 'react';
-import {ORG_PEOPLE,ORG_SECTIONS,getOrgByGroup,type OrgPerson,type OrgSection} from './orgData';
+import {useEffect,useRef,useState} from 'react';
+import {ORG_SECTIONS,getOrgByGroup,type OrgPerson,type OrgSection} from './orgData';
+
+function SectionPicker({selected,onSelect}:{selected:OrgSection;onSelect:(id:string)=>void}){
+  const [open,setOpen]=useState(false);
+  const rootRef=useRef<HTMLDivElement>(null);
+  const current=ORG_SECTIONS.find(s=>s.id===selected)??ORG_SECTIONS[0];
+  useEffect(()=>{
+    if(!open)return;
+    const close=(e:MouseEvent)=>{if(!rootRef.current?.contains(e.target as Node))setOpen(false);};
+    const esc=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false);};
+    document.addEventListener('mousedown',close);
+    document.addEventListener('keydown',esc);
+    return()=>{document.removeEventListener('mousedown',close);document.removeEventListener('keydown',esc);};
+  },[open]);
+  return(
+    <div className="bi-org-picker" ref={rootRef}>
+      <button type="button" className="bi-picker-trigger bi-org-picker-trigger" onClick={()=>setOpen(o=>!o)} aria-expanded={open} aria-haspopup="listbox">
+        <span>{current.label}</span>
+        <small>{current.description} · SECTION</small>
+        <span aria-hidden="true">⌄</span>
+      </button>
+      {open&&<ul className="bi-org-picker-list" role="listbox" aria-label="Organization sections">
+        {ORG_SECTIONS.map(s=>(
+          <li key={s.id}>
+            <button type="button" role="option" aria-selected={s.id===current.id} disabled={!s.available}
+              onClick={()=>{if(s.available){onSelect(s.id);setOpen(false);}}}>
+              <div><strong>{s.label}</strong><small>{s.description}</small></div>
+              <span className="bi-org-picker-end">
+                {!s.available&&<span className="bi-org-coming-soon">Soon</span>}
+                {s.id===current.id&&<span className="bi-org-picker-check" aria-hidden="true">✓</span>}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>}
+    </div>
+  );
+}
 
 function PersonCard({person,selected,onSelect}:{person:OrgPerson;selected:boolean;onSelect:()=>void}){
   return(
@@ -64,7 +101,6 @@ function OrgSection({section,activeSubject,onSubject}:{section:OrgSection;active
   const group=section==='sideline'?'coaching':'front-office';
   const people=getOrgByGroup(group as OrgPerson['group']);
   const active=people.find(p=>p.id===activeSubject)??people[0];
-
   if(!people.length){
     return <section className="bi-panel"><h2>Profiles unavailable</h2><p>No verified entries for this section.</p></section>;
   }
@@ -95,23 +131,9 @@ export function OrgExperience({initialSection,initialSubject,onSectionChange,onS
         <div><small>05 / ORGANIZATION INTELLIGENCE</small><h2>Building the Bears</h2></div>
         <p>Verified coaching and front-office profiles · {season} season.</p>
       </section>
-      <nav className="bi-org-subnav" aria-label="Organization sections">
-        {ORG_SECTIONS.map(s=>(
-          <button
-            key={s.id}
-            type="button"
-            aria-current={s.id===resolvedSection?'page':undefined}
-            aria-disabled={!s.available}
-            disabled={!s.available}
-            onClick={()=>{if(s.available)onSectionChange(s.id);}}
-            className={'bi-org-subnav-btn'+(s.id===resolvedSection?' active':'')}
-          >
-            <span>{s.label}</span>
-            <small>{s.description}</small>
-            {!s.available&&<span className="bi-org-coming-soon" aria-hidden="true">Soon</span>}
-          </button>
-        ))}
-      </nav>
+      <div className="bi-org-toolbar">
+        <SectionPicker selected={resolvedSection} onSelect={onSectionChange}/>
+      </div>
       <OrgSection
         key={resolvedSection}
         section={resolvedSection}
