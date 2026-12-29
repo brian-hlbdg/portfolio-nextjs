@@ -93,6 +93,8 @@ def run(year):
     defense=Defense(rows[0])
     identity=TeamIdentity()
     games=GameDrives()
+    sit_chi=defaultdict(lambda:[0,0.0,0,0.0,0])   # [plays,yards_sum,first_downs,epa_sum,epa_count]
+    sit_league=defaultdict(lambda:[0,0.0,0,0.0,0])
     if not {'defteam','yards_gained','qb_spike','fumble_lost','sack'}.issubset(rows[0]):raise ValueError('Missing team identity columns')
     if not {"yardline_100","game_id","drive"}.issubset(rows[0]):raise ValueError("Missing red-zone columns")
     for r in rows:
@@ -111,6 +113,23 @@ def run(year):
             k=bucket(y)
             league[k][0]+=int(conv);league[k][1]+=1
             if chi: team[k][0]+=int(conv);team[k][1]+=1
+        # Situational: all down × distance scrimmage plays
+        ptype=r.get("play_type","")
+        dn=num(r,"down")
+        ytg=num(r,"ydstogo")
+        if ptype in ("pass","run") and num(r,"qb_kneel")!=1 and dn in (1,2,3,4) and ytg is not None and ytg>0:
+            db=bucket(ytg);key=(int(dn),db)
+            yg=num(r,"yards_gained");ep=num(r,"epa")
+            fd=(num(r,"first_down_rush")==1 or num(r,"first_down_pass")==1 or num(r,"first_down_penalty")==1 or num(r,"rush_touchdown")==1 or num(r,"pass_touchdown")==1)
+            sit_league[key][0]+=1
+            if yg is not None:sit_league[key][1]+=yg
+            if fd:sit_league[key][2]+=1
+            if ep is not None:sit_league[key][3]+=ep;sit_league[key][4]+=1
+            if chi:
+                sit_chi[key][0]+=1
+                if yg is not None:sit_chi[key][1]+=yg
+                if fd:sit_chi[key][2]+=1
+                if ep is not None:sit_chi[key][3]+=ep;sit_chi[key][4]+=1
         if num(r,"rush_attempt")==1 and num(r,"qb_kneel")!=1:
             rid=r.get("rusher_player_id")
             gain=num(r,"rushing_yards")
@@ -183,6 +202,13 @@ def run(year):
     for k,label in enumerate(["1","2–3","4–6","7–10","11+"]):
         c,a=team[k];lc,la=league[k]
         if a and la:result["thirdDown"].append({"distance":label,"made":c,"total":a,"league":lc/la})
+    sit_cells=[]
+    for dn in range(1,5):
+        for db in range(5):
+            cv=sit_chi.get((dn,db),[0,0.0,0,0.0,0]);lv=sit_league.get((dn,db),[0,0.0,0,0.0,0])
+            if cv[0]<3:continue
+            sit_cells.append({"down":dn,"distanceBand":db,"chiPlays":cv[0],"chiYardsPerPlay":round(cv[1]/cv[0],2) if cv[0] else None,"chiFirstDownRate":round(cv[2]/cv[0],3) if cv[0] else None,"chiEpa":round(cv[3]/cv[4],3) if cv[4] else None,"leaguePlays":lv[0],"leagueYardsPerPlay":round(lv[1]/lv[0],2) if lv[0] else None,"leagueFirstDownRate":round(lv[2]/lv[0],3) if lv[0] else None,"leagueEpa":round(lv[3]/lv[4],3) if lv[4] else None})
+    result["situational"]={"cells":sit_cells}
     def metrics(v):
         a,c,y,t,i=v
         return [rating(*v), c/a*100, y/a, t/a*100, i/a*100]

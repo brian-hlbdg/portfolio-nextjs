@@ -3,6 +3,7 @@ import {useState} from 'react';
 import UpcomingOpponents from './UpcomingOpponents';
 import {teamMetrics,teamLabels,teamValue,type TeamIdentityData,type TeamMetric,type TeamSplit} from './teamIdentity';
 import type {SeasonFile} from './seasonData';
+import {SituationalExplorer} from './SituationalExplorer';
 import {ThirdDown} from './Charts';
 import {CoverageTerritory,RunDefense} from './DefenseCharts';
 import {RedZoneField,RedZonePlayMix} from './RedZoneCharts';
@@ -53,9 +54,10 @@ export function TeamExperience({file,onMatchup}:{file:SeasonFile;onMatchup?:(id:
  <p className="bi-chapter-note">{finals.length} games marked final in the selected nflverse snapshot. Totals may be incomplete if final-game markers are missing.</p>
  <section className="bi-section-title"><div><small>01 / TEAM PROFILE</small><h2>The identity of a team</h2></div><p>League ranks and situational performance from {file.season} play-by-play.</p></section>
  <div className="bi-grid"><TraditionalStats data={data} side="offense" ppg={finals.length?points/finals.length:null}/><Fingerprint data={data} side="offense"/><Balance data={data}/><TeamTrend data={data}/><Situations data={data}/><ThirdDown downs={file.thirdDown} sample={false}/></div>
- {file.redzone&&<><section className="bi-section-title"><div><small>02 / SCORING</small><h2>The scoring zone</h2></div></section><div className="bi-grid"><RedZoneField data={file.redzone}/><RedZonePlayMix data={file.redzone}/></div></>}
+ {file.situational&&<><section className="bi-section-title"><div><small>02 / SITUATIONAL EXPLORATION</small><h2>Inside the numbers</h2></div><p>Filter by down and distance to explore how Chicago performs across every game situation.</p></section><SituationalExplorer data={file.situational}/></>}
+ {file.redzone&&<><section className="bi-section-title"><div><small>{file.situational?'03':'02'} / SCORING</small><h2>The scoring zone</h2></div></section><div className="bi-grid"><RedZoneField data={file.redzone}/><RedZonePlayMix data={file.redzone}/></div></>}
  <ChapterBanner defensive eyebrow={'DEFENSIVE INTELLIGENCE / '+file.season+' REGULAR SEASON'} first="MONSTERS OF" last="THE MIDWAY" mark="D" description="Defensive identity · limiting opponent production" stats={[[ 'OPP EPA / PLAY',teamValue(data.defense.epa,'epa')],['OPP YARDS / PLAY',teamValue(data.defense.yardsPerPlay,'yardsPerPlay')],['SCRIMMAGE TAKEAWAYS',data.defense.plays?String(data.defense.turnovers):'—'],['SACKS',data.defense.plays?String(data.defense.sacks):'—']]}/>
- <section className="bi-section-title"><div><small>03 / DEFENSIVE PROFILE</small><h2>Protecting Chicago</h2></div><p>Opponent efficiency, league rankings and field territory.</p></section>
+ <section className="bi-section-title"><div><small>{file.situational?(file.redzone?'04':'03'):(file.redzone?'03':'02')} / DEFENSIVE PROFILE</small><h2>Protecting Chicago</h2></div><p>Opponent efficiency, league rankings and field territory.</p></section>
  <div className="bi-grid"><TraditionalStats data={data} side="defense" ppg={finals.length?(points-diff)/finals.length:null}/><Fingerprint data={data} side="defense"/>{file.defense&&<><CoverageTerritory data={file.defense}/><RunDefense data={file.defense}/></>}</div>
  {onMatchup&&<UpcomingOpponents season={file.season} onMatchup={onMatchup}/>}
  <p className="bi-insight">Scope: recorded regular-season pass plays and rushes, excluding kneels, spikes, no-plays and two-point attempts. Success is positive EPA on measured plays. Explosive: 20+ pass yards or 10+ rush yards. Scrimmage takeaways count opponent interceptions and lost fumbles on qualifying plays.</p>
