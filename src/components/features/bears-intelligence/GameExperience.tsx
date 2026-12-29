@@ -1,6 +1,7 @@
 'use client';
 import {useState,useId,useRef} from 'react';
 import SeasonSchedule from './SeasonSchedule';
+import {orderedGames,activeGame} from './GamePicker';
 import {fieldPosition,driveOutcome,type BearsGame,type GameDrive,type GamePlay} from './gameData';
 const signed=(n:number|null,d=0)=>n===null?'—':(n>0?'+':'')+n.toFixed(d);
 const kindLabel=(k:string)=>k.replaceAll('_',' ');
@@ -48,11 +49,20 @@ function GameDetail({game}:{game:BearsGame}){
  <p className="bi-insight">Possession totals are observed drive groups, not official drive-chart totals. Net yards and EPA summarize recorded scrimmage plays; EPA coverage may be incomplete. Special-teams returns and conversion attempts are not reconstructed.</p>
  </>
 }
-export function GameExperience({games,season,onMatchup,lab=false}:{games:BearsGame[]|undefined;season:number;onMatchup:(id:string)=>void;lab?:boolean}){
- const [gameId,setGameId]=useState<string|null>(null);
- const game=games?.find(g=>g.id===gameId)??games?.[games.length-1];
+export function GameExperience({games,season,onMatchup,lab=false,selectedGameId,onGameChange}:{games:BearsGame[]|undefined;season:number;onMatchup:(id:string)=>void;lab?:boolean;selectedGameId?:string;onGameChange?:(id:string)=>void}){
+ const [localGameId,setLocalGameId]=useState<string|null>(null);
+ const gameId=onGameChange?selectedGameId:localGameId;
+ const setGameId=(id:string)=>onGameChange?onGameChange(id):setLocalGameId(id);
+ const ordered=orderedGames(games);
+ const game=activeGame(ordered,gameId);
  const detail=useRef<HTMLDivElement>(null);
- const selectGame=(id:string)=>{setGameId(id);detail.current?.focus();detail.current?.scrollIntoView({block:'start'});};
- return <>{!lab&&<SeasonSchedule season={season} recorded={games??[]} selectedId={game?.id} onGame={selectGame} onMatchup={onMatchup}/>}
- <div ref={detail} tabIndex={-1} className="bi-game-analysis">{!game?<section className="bi-panel"><h2>Game intelligence unavailable</h2><p>No recorded game or drive analysis is available for this season.</p></section>:<><div className="bi-game-select"><label htmlFor="bi-game-select">Select a game</label><select id="bi-game-select" value={game.id} onChange={e=>setGameId(e.target.value)}>{games?.map(g=><option key={g.id} value={g.id}>Week {g.week} · {g.away} at {g.home} · {g.date??''}</option>)}</select></div><GameDetail key={game.id} game={game}/></>}</div></>
+ const selectGame=(id:string)=>{setGameId(id);detail.current?.focus({preventScroll:true});detail.current?.scrollIntoView({block:'start'});};
+ return <>
+ <div ref={detail} tabIndex={-1} className="bi-game-analysis">
+ <section className="bi-section-title"><div><small>GAME / {season}</small><h2>Game Intelligence</h2></div><p>Explore game results, possessions and recorded plays.</p></section>
+ {!game?<section className="bi-panel"><h2>{games===undefined?'Game intelligence loading or unavailable':'Game intelligence unavailable'}</h2><p>No recorded game or drive analysis is currently available for this season.</p></section>:<>
+ <GameDetail key={game.id} game={game}/></>}
+ </div>
+ {!lab&&<SeasonSchedule season={season} recorded={ordered} selectedId={game?.id} onGame={selectGame} onMatchup={onMatchup}/>}
+ </>
 }

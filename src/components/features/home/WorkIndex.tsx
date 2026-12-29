@@ -97,7 +97,7 @@ export function WorkIndex() {
               Selected work
             </p>
             <h2 className="text-[40px] font-extrabold leading-[1.1] tracking-[-0.01em] text-ink">
-              Projects
+              Making things better.
             </h2>
           </Reveal>
 
