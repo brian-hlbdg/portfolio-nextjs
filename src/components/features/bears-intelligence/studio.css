@@ -601,6 +601,35 @@
 .bi-org-sources a{color:var(--muted);text-decoration:none}
 .bi-org-sources a:hover{color:var(--accent)}
 
+/* ── #46 Odds literacy ───────────────────────────────────────────────── */
+.bi-odds-panel .bi-heading p{font-size:11px;color:var(--muted);margin:4px 0 0}
+.bi-odds-markets{display:flex;flex-direction:column;gap:20px;padding:16px 0 8px}
+.bi-odds-market{border:1px solid rgba(255,255,255,.08);border-radius:8px;overflow:hidden}
+.bi-odds-market-label{padding:8px 14px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07)}
+.bi-odds-market-label span{font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);margin-left:8px}
+.bi-odds-sides{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.07)}
+.bi-odds-side{background:#141922;padding:14px;display:flex;flex-direction:column;gap:4px}
+.bi-odds-side.bears .bi-odds-price{color:#ff6422}
+.bi-odds-team{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.bi-odds-price{font-size:clamp(22px,4cqw,30px);font-weight:900;line-height:1;font-family:var(--display)}
+.bi-odds-prob{font-size:12px;font-weight:700;color:#fff}
+.bi-odds-norm{font-size:10px;color:var(--muted)}
+.bi-odds-explain{font-size:11px;color:rgba(255,255,255,.65);line-height:1.4;margin-top:2px}
+.bi-odds-vig,.bi-odds-push{font-size:10px;color:var(--muted);padding:8px 14px;margin:0;border-top:1px solid rgba(255,255,255,.06)}
+.bi-odds-glossary{margin:12px 0 4px;border:1px solid rgba(255,255,255,.07);border-radius:6px;overflow:hidden}
+.bi-odds-glossary summary{padding:10px 14px;font-size:11px;font-weight:700;cursor:pointer;user-select:none;list-style:none;color:var(--muted)}
+.bi-odds-glossary summary::-webkit-details-marker{display:none}
+.bi-odds-glossary summary:hover{background:rgba(255,255,255,.04)}
+.bi-odds-glossary-dl{padding:10px 14px 14px;display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(255,255,255,.07)}
+.bi-odds-glossary-dl div{display:grid;grid-template-columns:140px 1fr;gap:8px;font-size:12px}
+.bi-odds-glossary-dl dt{font-weight:700;color:var(--accent);line-height:1.4}
+.bi-odds-glossary-dl dd{margin:0;color:rgba(255,255,255,.75);line-height:1.5}
+@media(max-width:500px){
+  .bi-odds-sides{grid-template-columns:1fr}
+  .bi-odds-glossary-dl div{grid-template-columns:1fr}
+  .bi-odds-glossary-dl dt{margin-bottom:0}
+}
+
 /* ── #42 Injury availability ─────────────────────────────────────────── */
 .bi-inj-badge{display:inline-flex;align-items:center;font-size:9px;font-weight:800;letter-spacing:.06em;padding:1px 5px;border-radius:3px;margin-left:6px;vertical-align:middle;white-space:nowrap}
 .bi-inj-out     {background:rgba(200,80,80,.25); color:#f08080}

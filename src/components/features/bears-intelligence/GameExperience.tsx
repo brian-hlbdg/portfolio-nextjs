@@ -3,6 +3,7 @@ import {useState,useId,useRef} from 'react';
 import SeasonSchedule from './SeasonSchedule';
 import {orderedGames,activeGame} from './GamePicker';
 import {fieldPosition,driveOutcome,type BearsGame,type GameDrive,type GamePlay} from './gameData';
+import {OddsLiteracy} from './OddsLiteracy';
 const signed=(n:number|null,d=0)=>n===null?'—':(n>0?'+':'')+n.toFixed(d);
 const kindLabel=(k:string)=>k.replaceAll('_',' ');
 function DriveField({drive,active,onSelect}:{drive:GameDrive;active:GamePlay|undefined;onSelect:(id:number)=>void}){
@@ -41,7 +42,8 @@ function GameDetail({game}:{game:BearsGame}){
  const oppScore=game.home==='CHI'?game.awayScore:game.homeScore;
  return <>
  <section className="bi-game-hero"><div><small>GAME INTELLIGENCE / WEEK {game.week} · {game.date??''}</small><h1>CHI <em>{chicago??'—'}</em><span> / </span>{opp} <em>{oppScore??'—'}</em></h1><p>{game.final?'Final score':'Last recorded score'} · {game.home==='CHI'?'Home':'Away'} · regular season</p></div><div className="bi-stats">{[['CHI POSSESSIONS',game.drives.filter(d=>d.team==='CHI').length],['OPP POSSESSIONS',game.drives.filter(d=>d.team!=='CHI').length],['RECORDED SNAPS',game.drives.reduce((n,d)=>n+d.snapCount,0)],['POSSESSIONS',game.drives.length]].map(([label,v])=><div key={label}><strong>{v}</strong><small>{label}</small></div>)}</div></section>
- <section className="bi-section-title"><div><small>01 / POSSESSION TIMELINE</small><h2>Anatomy of a game</h2></div><p>Explore the recorded possessions for both teams.</p></section>
+ {game.market&&<><section className="bi-section-title"><div><small>01 / MARKET EXPECTATIONS</small><h2>Reading the numbers</h2></div><p>Pre-game lines and odds literacy for this matchup.</p></section><OddsLiteracy game={game} market={game.market}/></>}
+ <section className="bi-section-title"><div><small>{game.market?'02':'01'} / POSSESSION TIMELINE</small><h2>Anatomy of a game</h2></div><p>Explore the recorded possessions for both teams.</p></section>
  <section className="bi-panel"><header className="bi-heading"><div><small>DRIVE SELECTOR</small><h2>The flow of the game</h2></div><div className="bi-controls">{(['all','CHI','opponent'] as const).map(f=><button key={f} aria-pressed={filter===f} onClick={()=>{setFilter(f);setDriveId(null);setPlayId(null)}}>{f==='all'?'All drives':f==='CHI'?'Chicago':'Opponent'}</button>)}</div></header>
  <p className="bi-scroll-hint">Scroll to explore all possessions.</p><div className="bi-drive-timeline" tabIndex={0} role="region" aria-label="Scrollable possession timeline">{visible.map(d=><button key={d.id} aria-pressed={drive?.id===d.id} className={d.team==='CHI'?'chi':'opp'} onClick={()=>{setDriveId(d.id);setPlayId(null)}}><small>{d.team} · #{game.drives.indexOf(d)+1}</small><strong>{driveOutcome(d)}</strong><span>{d.snapCount} snaps · {signed(d.netYards)} yd</span><small>{fieldPosition(d.start)}</small></button>)}</div></section>
  {drive&&<><section className="bi-section-title"><div><small>02 / SELECTED POSSESSION</small><h2>{drive.team} · Drive {game.drives.indexOf(drive)+1}</h2></div><p>{driveOutcome(drive)} · {drive.snapCount} snaps · {signed(drive.netYards)} net yards · {signed(drive.epa,2)} total measured EPA</p></section><div className="bi-grid"><DriveField drive={drive} active={active} onSelect={setPlayId}/><PlayLog drive={drive} active={active} onSelect={setPlayId}/></div></>}

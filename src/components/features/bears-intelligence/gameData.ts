@@ -5,8 +5,19 @@ export interface GamePlay {
 export interface GameDrive {
  id:string;team:string;result:string|null;plays:GamePlay[];start:number|null;snapCount:number;netYards:number;epa:number|null;epaCount:number;
 }
+export interface OddsMarket {
+ spreadLine:number;totalLine:number;
+ homeMoneyline:number;awayMoneyline:number;
+ homeSpreadOdds:number;awaySpreadOdds:number;
+ overOdds:number;underOdds:number;
+ homeMLProb:number|null;awayMLProb:number|null;
+ homeSpreadProb:number|null;awaySpreadProb:number|null;
+ overProb:number|null;underProb:number|null;
+ moneylineVig:number|null;
+}
 export interface BearsGame {
  id:string;week:number;home:string;away:string;date:string|null;homeScore:number|null;awayScore:number|null;final:boolean;drives:GameDrive[];
+ market?:OddsMarket|null;
 }
 export function fieldPosition(y:number|null){
  if(y===null)return '—';

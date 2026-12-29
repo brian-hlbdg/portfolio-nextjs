@@ -240,6 +240,37 @@ def run(year):
     result["teamIdentity"]=identity.export()
     result["matchupTeams"]=identity.matchup_export()
     result["games"]=games.export()
+    # Merge market odds from nflverse schedules onto each game record
+    try:
+        def implied(odds_str):
+            v=float(odds_str) if odds_str and odds_str not in ("","NA") else None
+            if v is None or v==0:return None
+            return round(abs(v)/(abs(v)+100) if v<0 else 100/(v+100),4)
+        sched_rows,_=load("schedules","games.csv")
+        odds_map={r["game_id"]:r for r in sched_rows if r.get("season")==str(year) and "CHI" in (r.get("home_team",""),r.get("away_team",""))}
+        for g in result["games"]:
+            s=odds_map.get(g["id"])
+            if not s:continue
+            sp=s.get("spread_line","");tot=s.get("total_line","")
+            hml=s.get("home_moneyline","");aml=s.get("away_moneyline","")
+            hso=s.get("home_spread_odds","");aso=s.get("away_spread_odds","")
+            oo=s.get("over_odds","");uo=s.get("under_odds","")
+            if not all(x and x!="NA" for x in [sp,tot,hml,aml]):continue
+            hp=implied(hml);ap=implied(aml)
+            g["market"]={
+                "spreadLine":float(sp),"totalLine":float(tot),
+                "homeMoneyline":int(float(hml)),"awayMoneyline":int(float(aml)),
+                "homeSpreadOdds":int(float(hso)) if hso and hso!="NA" else -110,
+                "awaySpreadOdds":int(float(aso)) if aso and aso!="NA" else -110,
+                "overOdds":int(float(oo)) if oo and oo!="NA" else -110,
+                "underOdds":int(float(uo)) if uo and uo!="NA" else -110,
+                "homeMLProb":hp,"awayMLProb":ap,
+                "homeSpreadProb":implied(hso or "-110"),"awaySpreadProb":implied(aso or "-110"),
+                "overProb":implied(oo or "-110"),"underProb":implied(uo or "-110"),
+                "moneylineVig":round(((hp or 0)+(ap or 0)-1)*100,2) if hp and ap else None,
+            }
+    except (OSError,ValueError,KeyError) as exc:
+        print(f"Market odds unavailable: {exc}",file=sys.stderr)
     depth_ranks={}
     try:
         depth_rows,_=load("depth_charts",f"depth_charts_{year}.csv.gz")
